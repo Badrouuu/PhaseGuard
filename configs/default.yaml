@@ -1,0 +1,62 @@
+# ==============================================================================
+# VoxSync-Forensics — Configuration par défaut (Source unique de vérité)
+# Tous les scripts (prétraitement, entraînement, stress-test, API) lisent ici.
+# ==============================================================================
+
+project:
+  name: "VoxSync-Forensics"
+  seed: 42                          # Garantit des résultats reproductibles
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  synthetic_data_dir: "data/synthetic"
+  mlflow_tracking_uri: "sqlite:///mlflow.db"
+  mlflow_experiment_name: "voxsync-benchmark"
+
+data:
+  # Paramètres audio (branche acoustique)
+  audio_sample_rate: 16000          # 16 kHz = standard parole & WavLM/XLS-R
+  audio_channels: 1                 # Mono
+
+  # Paramètres vidéo (branche visuelle / labiale)
+  video_fps: 25                     # 25 images/seconde (standard Talking Head)
+  face_crop_size: 224               # Visage complet (224x224 pour ResNet/EfficientNet)
+  mouth_crop_size: 96               # ROI bouche (96x96 pour synchro labiale)
+
+  # Fenêtrage temporel synchronisé (Audio + Vidéo)
+  window_duration_sec: 2.0          # 2s = 32 000 samples audio & 50 frames vidéo
+  window_overlap_ratio: 0.5         # Avance de 1.0s entre deux fenêtres consécutives
+
+  # Découpage strict par locuteur (Speaker-Disjoint, anti-data leakage)
+  splits:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+hardware:
+  # Adapté à une NVIDIA GTX 1660 Ti (6 Go VRAM)
+  device: "cuda"                    # Bascule automatiquement sur "cpu" si CUDA absent
+  mixed_precision: true             # FP16 (AMP) divise presque par 2 la VRAM utilisée
+  num_workers: 2                    # Chargement parallèle adapté à Windows
+
+training:
+  batch_size: 8                     # Taille prudente pour 6 Go VRAM
+  max_epochs: 15
+  learning_rate: 1.0e-4
+  finetune_learning_rate: 1.0e-5
+  weight_decay: 1.0e-4
+
+stress_tests:
+  compression:
+    video_codec: "libx264"
+    crf: 32                         # Forte compression type réseaux sociaux / WhatsApp
+    audio_codec: "aac"
+    audio_bitrate: "64k"
+  noise:
+    snr_db: 10                      # Rapport signal/bruit de 10 dB (environnement bruyant)
+  low_res:
+    target_height: 144              # Downscale 144p puis upscale
+
+inference:
+  target_latency_p95_ms: 150.0      # Objectif P95 < 150 ms par fenêtre de 2s en ONNX

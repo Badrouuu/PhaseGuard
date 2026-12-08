@@ -1,0 +1,67 @@
+# ==============================================================================
+# VoxSync-Forensics — .gitignore (Python / MLOps / React)
+# ==============================================================================
+
+# --- 1. Environnements Python & artefacts d'exécution ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- 2. Données brutes & prétraitées (jamais dans Git : poids, RGPD, licences) ---
+# On ignore tout le contenu de data/ sauf les dossiers et leurs .gitkeep
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# Formats médias lourds (même s'ils sont créés hors de data/)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
+*.aac
+
+# --- 3. Modèles entraînés, checkpoints & exports ---
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.onnx.data
+*.bin
+checkpoints/
+models/
+
+# --- 4. Suivi d'expériences (MLflow) & logs locaux ---
+mlruns/
+mlartifacts/
+mlflow.db
+logs/
+*.log
+
+# --- 5. Secrets & variables d'environnement ---
+.env
+.env.local
+.env.*.local
+
+# --- 6. Frontend React / Vite (Jour 10) ---
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# --- 7. Éditeurs & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
