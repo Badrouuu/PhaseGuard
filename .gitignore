@@ -40,8 +40,8 @@ data/**
 *.onnx
 *.onnx.data
 *.bin
-checkpoints/
-models/
+/checkpoints/
+/models/
 
 # --- 4. Suivi d'expériences (MLflow) & logs locaux ---
 mlruns/

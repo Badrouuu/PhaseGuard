@@ -71,7 +71,7 @@ Métriques principales : **EER** (Equal Error Rate, plus bas = meilleur) et **AU
 | Modèle / Configuration | Données Brutes (Clean) | Compression (H.264 CRF 32 + AAC 64k) | Bruit Ambiant (SNR 10 dB) | Basse Résolution (144p) | Latence P95 ONNX (ms) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Baseline A : Audio seul** | `EER 16.67% / AUC 0.8333` | *TBD* | *TBD* | *TBD* | *TBD* |
-| **Baseline B : Vidéo seule** | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+| **Baseline B : Vidéo seule** | `EER 16.67% / AUC 0.8333` | *TBD* | *TBD* | *TBD* | *TBD* |
 | **Modèle C : Fusion Bimodale** | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
 
 ---
