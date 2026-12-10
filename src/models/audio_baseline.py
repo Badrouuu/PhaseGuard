@@ -69,11 +69,13 @@ class AudioBaselineModel(nn.Module):
             nn.Module.train(self.backbone, False)
 
     def train(self, mode: bool = True) -> AudioBaselineModel:
-        """Garantit que le backbone reste en `.eval()` quand il est figé (évite le dropout)."""
-        super().train(mode)
-        if self.freeze_backbone:
-            # Appel direct à nn.Module.train évite le hook réseau `kernels_mode` de transformers 5.x
-            nn.Module.train(self.backbone, False)
+        """Garantit le mode eval() quand figé et contourne le hook réseau `kernels_mode`."""
+        self.training = mode
+        for name, module in self.named_children():
+            if name == "backbone":
+                nn.Module.train(module, False if self.freeze_backbone else mode)
+            else:
+                module.train(mode)
         return self
 
     @staticmethod
@@ -88,12 +90,15 @@ class AudioBaselineModel(nn.Module):
         if audio.ndim != 2:
             raise ValueError(f"audio doit avoir la forme (B, N), reçu {tuple(audio.shape)}")
 
-        norm_audio = self._normalize_waveform(audio)
-        if self.freeze_backbone:
-            with torch.no_grad():
+        # WavLM (biais positionnel relatif) est instable en float16 sur GPU Turing (GTX 1660 Ti) :
+        # on force float32 uniquement sur ce backbone pour garantir zéro NaN.
+        with torch.amp.autocast(device_type=audio.device.type, enabled=False):
+            norm_audio = self._normalize_waveform(audio.float())
+            if self.freeze_backbone:
+                with torch.no_grad():
+                    outputs = self.backbone(input_values=norm_audio)
+            else:
                 outputs = self.backbone(input_values=norm_audio)
-        else:
-            outputs = self.backbone(input_values=norm_audio)
 
         return outputs.last_hidden_state  # (B, T_a, embed_dim)
 

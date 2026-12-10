@@ -72,7 +72,7 @@ Métriques principales : **EER** (Equal Error Rate, plus bas = meilleur) et **AU
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Baseline A : Audio seul** | `EER 16.67% / AUC 0.8333` | *TBD* | *TBD* | *TBD* | *TBD* |
 | **Baseline B : Vidéo seule** | `EER 16.67% / AUC 0.8333` | *TBD* | *TBD* | *TBD* | *TBD* |
-| **Modèle C : Fusion Bimodale** | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+| **Modèle C : Fusion Bimodale** | `EER 0.00% / AUC 1.0000` | *TBD* | *TBD* | *TBD* | *TBD* |
 
 ---
 
