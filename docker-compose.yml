@@ -1,0 +1,48 @@
+# ==============================================================================
+# VoxSync-Forensics — Orchestration locale (API FastAPI + MLflow + Dashboard)
+# Usage : docker-compose up --build
+# ==============================================================================
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    container_name: voxsync-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./checkpoints:/app/checkpoints:ro
+      - ./models:/app/models
+      - ./docs:/app/docs:ro
+    environment:
+      - VOXSYNC_USE_MEDIAPIPE=1
+    restart: unless-stopped
+
+  mlflow:
+    image: python:3.11-slim
+    container_name: voxsync-mlflow
+    working_dir: /mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlflow.db:/mlflow/mlflow.db
+      - ./mlruns:/mlflow/mlruns
+    command: >
+      sh -c "pip install --no-cache-dir mlflow &&
+             mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:///mlflow.db"
+    restart: unless-stopped
+
+  frontend:
+    image: node:20-alpine
+    container_name: voxsync-frontend
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    depends_on:
+      - api
+    restart: unless-stopped

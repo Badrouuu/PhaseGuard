@@ -1,0 +1,1333 @@
+{
+  "scenarios": [
+    "clean",
+    "compression",
+    "noise_10db",
+    "low_res_144p"
+  ],
+  "models": {
+    "baseline_a_audio": {
+      "name": "Baseline A : Audio seul",
+      "scenarios": {
+        "clean": {
+          "metrics": {
+            "auc_roc": 0.8333333333333333,
+            "eer": 0.16666666666666669,
+            "eer_threshold": 0.47650498151779175,
+            "accuracy": 0.625,
+            "f1": 0.6666666666666666
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.120399
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.117742
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.918532
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.936294
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.120399
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.117742
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.918532
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.936294
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.143261
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.149104
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.476505
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.572439
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.143261
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.149104
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.476505
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.572439
+            }
+          ]
+        },
+        "compression": {
+          "metrics": {
+            "auc_roc": 0.8333333333333333,
+            "eer": 0.16666666666666669,
+            "eer_threshold": 0.5324326157569885,
+            "accuracy": 0.75,
+            "f1": 0.8
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.121044
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.11794
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.918791
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.93644
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.121044
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.11794
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.918791
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.93644
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.142642
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.149713
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.532433
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.571635
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.142642
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.149713
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.532433
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.571635
+            }
+          ]
+        },
+        "noise_10db": {
+          "metrics": {
+            "auc_roc": 0.8333333333333333,
+            "eer": 0.16666666666666669,
+            "eer_threshold": 0.937857985496521,
+            "accuracy": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.90207
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.937858
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.90207
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.937858
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.924525
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.948239
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.924525
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.948239
+            }
+          ]
+        },
+        "low_res_144p": {
+          "metrics": {
+            "auc_roc": 0.8333333333333333,
+            "eer": 0.16666666666666669,
+            "eer_threshold": 0.47650498151779175,
+            "accuracy": 0.625,
+            "f1": 0.6666666666666666
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.120399
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.117742
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.918532
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.936294
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.120399
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.117742
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.918532
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.936294
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.143261
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.149104
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.476505
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.572439
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.143261
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.149104
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.476505
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.572439
+            }
+          ]
+        }
+      }
+    },
+    "baseline_b_video": {
+      "name": "Baseline B : Vidéo seule",
+      "scenarios": {
+        "clean": {
+          "metrics": {
+            "auc_roc": 0.8333333333333333,
+            "eer": 0.16666666666666669,
+            "eer_threshold": 0.9896637797355652,
+            "accuracy": 0.75,
+            "f1": 0.8
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.244421
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.243512
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.244421
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.243512
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.990178
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.989664
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.990178
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.989664
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.224814
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.224043
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.224814
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.224043
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.991449
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.991309
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.991449
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.991309
+            }
+          ]
+        },
+        "compression": {
+          "metrics": {
+            "auc_roc": 0.8333333333333333,
+            "eer": 0.16666666666666669,
+            "eer_threshold": 0.7202955484390259,
+            "accuracy": 0.75,
+            "f1": 0.8
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.241187
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.240477
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.241187
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.240477
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.859856
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.720296
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.859856
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.720296
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.236593
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.228268
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.236593
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.228268
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.983154
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.982424
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.983154
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.982424
+            }
+          ]
+        },
+        "noise_10db": {
+          "metrics": {
+            "auc_roc": 0.8333333333333333,
+            "eer": 0.16666666666666669,
+            "eer_threshold": 0.9901780486106873,
+            "accuracy": 0.75,
+            "f1": 0.8
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.244421
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.244421
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.990178
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.990178
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.224814
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.224814
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.991449
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.991449
+            }
+          ]
+        },
+        "low_res_144p": {
+          "metrics": {
+            "auc_roc": 0.8333333333333333,
+            "eer": 0.16666666666666669,
+            "eer_threshold": 0.9818383455276489,
+            "accuracy": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.614629
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.62562
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.614629
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.62562
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.983688
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.981838
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.983688
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.981838
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.584986
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.584144
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.584986
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.584144
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.991029
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.990829
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.991029
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.990829
+            }
+          ]
+        }
+      }
+    },
+    "model_c_fusion": {
+      "name": "Modèle C : Fusion Bimodale",
+      "scenarios": {
+        "clean": {
+          "metrics": {
+            "auc_roc": 1.0,
+            "eer": 0.0,
+            "eer_threshold": 0.023869195953011513,
+            "accuracy": 0.875,
+            "f1": 0.9090909090909091
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.005086
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.005123
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996078
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996121
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.995081
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.99354
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996322
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_008_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996258
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.00484
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.004813
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.023869
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.082188
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.996307
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.996201
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996819
+            },
+            {
+              "tensor_path": "data\\processed\\tensors\\test\\spk_009_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996789
+            }
+          ]
+        },
+        "compression": {
+          "metrics": {
+            "auc_roc": 1.0,
+            "eer": 0.0,
+            "eer_threshold": 0.005992275197058916,
+            "accuracy": 0.75,
+            "f1": 0.8
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.005129
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.005166
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996051
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996104
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.022805
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.005992
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996652
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_008_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996561
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.004855
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.004835
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.058074
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.078452
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.991778
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.990301
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.99688
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\compression\\tensors\\spk_009_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996882
+            }
+          ]
+        },
+        "noise_10db": {
+          "metrics": {
+            "auc_roc": 1.0,
+            "eer": 0.0,
+            "eer_threshold": 0.9955539107322693,
+            "accuracy": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.995134
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.995554
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.996406
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996317
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.995484
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.995702
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.996307
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\noise_10db\\tensors\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996253
+            }
+          ]
+        },
+        "low_res_144p": {
+          "metrics": {
+            "auc_roc": 1.0,
+            "eer": 0.0,
+            "eer_threshold": 0.1815507560968399,
+            "accuracy": 0.9375,
+            "f1": 0.9565217391304348
+          },
+          "predictions": [
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.0052
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.005224
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996407
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.99637
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.994006
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.991173
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996321
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_008_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_008",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.99627
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.004951
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-RealAudio",
+              "y_true": 0,
+              "y_prob": 0.004928
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.181551
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_RealVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "RealVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.59403
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-RealAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.996176
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-RealAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-RealAudio",
+              "y_true": 1,
+              "y_prob": 0.996064
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-FakeAudio_win000.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996781
+            },
+            {
+              "tensor_path": "data\\processed\\stress_tests\\low_res_144p\\tensors\\spk_009_FakeVideo-FakeAudio_win001.pt",
+              "speaker_id": "spk_009",
+              "category": "FakeVideo-FakeAudio",
+              "y_true": 1,
+              "y_prob": 0.996766
+            }
+          ]
+        }
+      }
+    }
+  }
+}
