@@ -11,7 +11,7 @@ import numpy as np
 import onnxruntime as ort
 import torch
 
-from src.config import load_config
+from src.config import PROJECT_ROOT, load_config
 from src.data.face_roi import FaceROIExtractor
 from src.data.video_io import load_mp4_audio_video
 from src.data.windowing import slice_synchronized_windows
@@ -24,8 +24,8 @@ class ForensicAnalyzerService:
 
     def __init__(
         self,
-        checkpoint_path: Path = Path("checkpoints/best_fusion_model.pt"),
-        onnx_path: Path = Path("checkpoints/voxsync_fusion.onnx"),
+        checkpoint_path: Path = PROJECT_ROOT / "checkpoints/best_fusion_model.pt",
+        onnx_path: Path = PROJECT_ROOT / "checkpoints/voxsync_fusion.onnx",
         use_mediapipe: bool | None = None,
         pretrained_fallback: bool = True,
         threshold: float = 0.45,

@@ -18,8 +18,10 @@ from typing import Any
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 
 from src.api.service import ForensicAnalyzerService
+from src.config import PROJECT_ROOT
 
 ALLOWED_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv"}
 
@@ -46,12 +48,12 @@ def get_service() -> ForensicAnalyzerService:
         # Mode léger possible en tests CI via VOXSYNC_LIGHTWEIGHT_TEST=1
         lightweight = os.getenv("VOXSYNC_LIGHTWEIGHT_TEST", "0") == "1"
         _service = ForensicAnalyzerService(
-            checkpoint_path=Path("checkpoints/nonexistent.pt")
+            checkpoint_path=PROJECT_ROOT / "checkpoints/nonexistent.pt"
             if lightweight
-            else Path("checkpoints/best_fusion_model.pt"),
-            onnx_path=Path("checkpoints/nonexistent.onnx")
+            else PROJECT_ROOT / "checkpoints/best_fusion_model.pt",
+            onnx_path=PROJECT_ROOT / "checkpoints/nonexistent.onnx"
             if lightweight
-            else Path("checkpoints/voxsync_fusion.onnx"),
+            else PROJECT_ROOT / "checkpoints/voxsync_fusion.onnx",
             use_mediapipe=False if lightweight else None,
             pretrained_fallback=not lightweight,
         )
@@ -62,6 +64,12 @@ def set_service_for_testing(service: ForensicAnalyzerService | None) -> None:
     """Injection propre pour les tests unitaires / d'intégration pytest."""
     global _service
     _service = service
+
+
+@app.get("/", include_in_schema=False)
+async def root() -> RedirectResponse:
+    """Redirige automatiquement la racine vers la documentation interactive Swagger."""
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
@@ -80,8 +88,8 @@ async def health() -> dict[str, Any]:
 @app.get("/benchmark")
 async def get_benchmark() -> dict[str, Any]:
     """Renvoie les métriques d'ablation et de latence pour le dashboard frontend."""
-    bench_path = Path("docs/benchmark_results.json")
-    lat_path = Path("docs/latency_benchmark.json")
+    bench_path = PROJECT_ROOT / "docs/benchmark_results.json"
+    lat_path = PROJECT_ROOT / "docs/latency_benchmark.json"
 
     payload: dict[str, Any] = {"benchmark": None, "latency": None}
     if bench_path.exists():

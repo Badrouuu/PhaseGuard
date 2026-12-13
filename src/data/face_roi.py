@@ -25,11 +25,13 @@ import torch
 from mediapipe.tasks import python as mp_python
 from mediapipe.tasks.python import vision
 
+from src.config import PROJECT_ROOT
+
 DEFAULT_MODEL_URL = (
     "https://storage.googleapis.com/mediapipe-models/face_landmarker/"
     "face_landmarker/float16/1/face_landmarker.task"
 )
-DEFAULT_MODEL_PATH = Path("models/face_landmarker.task")
+DEFAULT_MODEL_PATH = PROJECT_ROOT / "models/face_landmarker.task"
 
 # Indices officiels MediaPipe Face Mesh pour le contour externe & interne des lèvres
 MOUTH_LANDMARK_INDICES = (
