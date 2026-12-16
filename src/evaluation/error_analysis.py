@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -180,8 +181,8 @@ def write_benchmark_report(
         "",
         "## 1. Synthèse Exécutive",
         "",
-        "Ce rapport rassemble les résultats empiriques obtenus selon le protocole strict **Speaker-Disjoint** "
-        "(aucun locuteur partagé entre `train`, `val` et `test`) sur les 3 architectures comparées :",
+        ("Ce rapport rassemble les résultats empiriques obtenus selon le protocole strict **Speaker-Disjoint** "
+        "(aucun locuteur partagé entre `train`, `val` et `test`) sur les 3 architectures comparées :"),
         "- **Baseline A (Audio seul)** : `WavLM-base+` figé (`float32`) + Statistics Pooling + MLP.",
         "- **Baseline B (Vidéo seule)** : `ResNet-18` figé (`FP16`) + `BiGRU` labial + contexte visage global.",
         "- **Modèle C (Fusion Cross-Modale)** : Cross-Attention bidirectionnelle (4 têtes) + alignement cosinus phonèmes ↔ lèvres.",
@@ -227,15 +228,15 @@ def write_benchmark_report(
 
     lines.extend(
         [
-            f"1. **H1 — Désynchronisation micro-temporelle (Multimodal > Unimodal)** : **VALIDÉE.** "
+            (f"1. **H1 — Désynchronisation micro-temporelle (Multimodal > Unimodal)** : **VALIDÉE.** "
             f"Sur données propres, le Modèle C atteint `EER = {clean_c['eer'] * 100:.2f}%` (`AUC = {clean_c['auc_roc']:.4f}`), "
             f"surpassant nettement Audio seul (`EER = {clean_a['eer'] * 100:.2f}%`) et Vidéo seule (`EER = {clean_b['eer'] * 100:.2f}%`) "
-            "en éliminant simultanément les deux angles morts unimodaux (`FakeVideo-RealAudio` et `RealVideo-FakeAudio`).",
-            f"2. **H2 — Vulnérabilité aux dégradations (Compression / Bruit / 144p)** : **ANALYSÉE.** "
+            "en éliminant simultanément les deux angles morts unimodaux (`FakeVideo-RealAudio` et `RealVideo-FakeAudio`)."),
+            (f"2. **H2 — Vulnérabilité aux dégradations (Compression / Bruit / 144p)** : **ANALYSÉE.** "
             f"Sous compression `H.264 CRF 32 + AAC 64k`, Vidéo seule obtient `EER = {comp_b['eer'] * 100:.2f}%` contre "
             f"`EER = {comp_c['eer'] * 100:.2f}%` pour la Fusion. Sous bruit ambiant `SNR 10 dB`, Audio seul passe à "
             f"`EER = {noise_a['eer'] * 100:.2f}%` (masquage des artefacts vocodeur haute fréquence), alors que la Fusion "
-            f"conserve `EER = {noise_c['eer'] * 100:.2f}%` grâce au relais de la branche visuelle.",
+            f"conserve `EER = {noise_c['eer'] * 100:.2f}%` grâce au relais de la branche visuelle."),
         ]
     )
 

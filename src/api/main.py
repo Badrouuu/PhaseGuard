@@ -14,7 +14,7 @@ import json
 import os
 import tempfile
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
@@ -101,9 +101,9 @@ async def get_benchmark() -> dict[str, Any]:
 
 @app.post("/analyze")
 async def analyze_video_endpoint(
-    file: UploadFile = File(...),
-    include_xai: bool = Query(default=True, description="Génère les heatmaps Grad-CAM base64."),
-    xai_all_windows: bool = Query(default=False, description="Grad-CAM sur toutes les fenêtres."),
+    file: Annotated[UploadFile, File(...)],
+    include_xai: Annotated[bool, Query(description="Génère les heatmaps Grad-CAM base64.")] = True,
+    xai_all_windows: Annotated[bool, Query(description="Grad-CAM sur toutes les fenêtres.")] = False,
 ) -> dict[str, Any]:
     filename = file.filename or "upload.mp4"
     suffix = Path(filename).suffix.lower()
@@ -167,6 +167,6 @@ async def websocket_analyze(websocket: WebSocket) -> None:
         )
     except WebSocketDisconnect:
         return
-    except Exception as exc:
+    except (ValueError, RuntimeError, OSError) as exc:
         await websocket.send_json({"type": "error", "detail": str(exc)})
         await websocket.close(code=1011)

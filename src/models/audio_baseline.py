@@ -11,7 +11,7 @@ Flux des tenseurs pour une fenêtre de 2 secondes (batch_size = B) :
 from __future__ import annotations
 
 import torch
-import torch.nn as nn
+from torch import nn
 from transformers import WavLMConfig, WavLMModel
 
 

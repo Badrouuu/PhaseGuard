@@ -67,31 +67,33 @@ def stream_extract_lavdf(
     meta_by_file: dict[str, dict[str, Any]] = {}
     rows: list[dict[str, Any]] = []
 
-    resp: requests.Response | None = None
-    if local_tar is not None:
-        print(f"[INFO] Lecture locale de {local_tar} ...", flush=True)
-        tf = tarfile.open(str(local_tar), mode="r|")
-    else:
-        token = hf_token or os.environ.get("HF_TOKEN")
-        if not token:
-            raise RuntimeError("Variable d'environnement HF_TOKEN manquante.")
-        print(f"[INFO] Ouverture du flux HTTP streaming vers {LAVDF_TAR_URL} ...", flush=True)
-        resp = requests.get(
-            LAVDF_TAR_URL,
-            headers={"Authorization": f"Bearer {token}"},
-            stream=True,
-            timeout=60,
-        )
-        resp.raise_for_status()
-        resp.raw.decode_content = True
-        tf = tarfile.open(fileobj=resp.raw, mode="r|")
+    from contextlib import ExitStack
 
     bytes_extracted = 0
-    try:
+    with ExitStack() as stack:
+        if local_tar is not None:
+            print(f"[INFO] Lecture locale de {local_tar} ...", flush=True)
+            tf = stack.enter_context(tarfile.open(str(local_tar), mode="r|"))
+        else:
+            token = hf_token or os.environ.get("HF_TOKEN")
+            if not token:
+                raise RuntimeError("Variable d'environnement HF_TOKEN manquante.")
+            print(f"[INFO] Ouverture du flux HTTP streaming vers {LAVDF_TAR_URL} ...", flush=True)
+            resp = stack.enter_context(
+                requests.get(
+                    LAVDF_TAR_URL,
+                    headers={"Authorization": f"Bearer {token}"},
+                    stream=True,
+                    timeout=60,
+                )
+            )
+            resp.raise_for_status()
+            resp.raw.decode_content = True
+            tf = stack.enter_context(tarfile.open(fileobj=resp.raw, mode="r|"))
+
         for member in tf:
             name = member.name.lstrip("./")
 
-            # 1. Lecture de metadata.min.json (en tout début d'archive)
             if name.endswith("metadata.min.json"):
                 print("[INFO] Chargement de metadata.min.json depuis le flux...", flush=True)
                 fobj = tf.extractfile(member)
@@ -112,8 +114,7 @@ def stream_extract_lavdf(
             if not meta_by_file or not name.endswith(".mp4"):
                 continue
 
-            # Normalisation "LAV-DF/test/045769.mp4" -> "test/045769.mp4"
-            rel_key = name[len("LAV-DF/") :] if name.startswith("LAV-DF/") else name
+            rel_key = name.removeprefix("LAV-DF/")
             entry = meta_by_file.get(rel_key)
             if entry is None:
                 continue
@@ -159,15 +160,11 @@ def stream_extract_lavdf(
             if all(c >= per_category for c in counts.values()):
                 print("[OK] Quota équilibré atteint sur les 4 catégories — arrêt du flux !", flush=True)
                 break
-    finally:
-        tf.close()
-        if resp is not None:
-            resp.close()
 
     manifest_path = output_dir / "manifest_raw.csv"
     df = pd.DataFrame(rows)
     df.to_csv(manifest_path, index=False)
-    print(f"\n=== Extraction LAV-DF terminée ===", flush=True)
+    print("\n=== Extraction LAV-DF terminée ===", flush=True)
     print(f"Vidéos extraites : {len(df)} ({bytes_extracted / (1024 * 1024):.1f} Mo sur disque)", flush=True)
     print(f"Locuteurs/groupes: {df['speaker_id'].nunique() if len(df) else 0}", flush=True)
     print(f"Répartition      : {counts}", flush=True)

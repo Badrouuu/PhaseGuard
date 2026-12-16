@@ -70,12 +70,12 @@ def slice_synchronized_windows(
     if window_duration_sec <= 0:
         raise ValueError(f"window_duration_sec doit être > 0, reçu {window_duration_sec}")
 
-    target_frames = int(round(window_duration_sec * fps))
-    target_samples = int(round(window_duration_sec * sample_rate))
+    target_frames = round(window_duration_sec * fps)
+    target_samples = round(window_duration_sec * sample_rate)
 
     stride_sec = window_duration_sec * (1.0 - overlap_ratio)
-    stride_frames = max(1, int(round(stride_sec * fps)))
-    stride_samples = max(1, int(round(stride_sec * sample_rate)))
+    stride_frames = max(1, round(stride_sec * fps))
+    stride_samples = max(1, round(stride_sec * sample_rate))
 
     video_dur = video.shape[0] / fps
     audio_dur = audio.shape[0] / sample_rate

@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import timm
 import torch
-import torch.nn as nn
+from torch import nn
 
 
 class VideoBaselineModel(nn.Module):
@@ -150,12 +150,10 @@ class VideoBaselineModel(nn.Module):
         return mouth_seq, face_global
 
     def forward(self, face: torch.Tensor, mouth: torch.Tensor) -> torch.Tensor:
-        """Retourne un logit binaire par fenêtre de forme `(B,)`."""
         mouth_seq, face_global = self.extract_sequence_features(face, mouth)
 
-        # Statistics Pooling (Mean + Std) sur la dynamique labiale + contexte facial global
         mouth_mean = mouth_seq.mean(dim=1)
-        mouth_std = mouth_seq.std(dim=1, unbiased=False)
-        fused = torch.cat([mouth_mean, mouth_std, face_global], dim=-1)  # (B, 1024)
+        mouth_std = torch.sqrt(mouth_seq.var(dim=1, unbiased=False) + 1e-6)
+        fused = torch.cat([mouth_mean, mouth_std, face_global], dim=-1)
 
-        return self.classifier(fused).squeeze(-1)  # (B,)
+        return self.classifier(fused).squeeze(-1)

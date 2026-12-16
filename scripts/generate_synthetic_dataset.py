@@ -44,8 +44,8 @@ def _create_speaker_clip(
 ) -> None:
     """Crée un clip MP4 pour un locuteur donné avec ou sans artefacts contrôlés."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    num_frames = int(round(duration_sec * fps))
-    num_samples = int(round(duration_sec * sample_rate))
+    num_frames = round(duration_sec * fps)
+    num_samples = round(duration_sec * sample_rate)
 
     # Caractéristiques biométriques propres au locuteur (couleur, pitch, rythme)
     bg_color = tuple(int(c) for c in speaker_rng.integers(25, 70, size=3))

@@ -17,15 +17,14 @@
 > La majorité des démos de détection de deepfakes évaluent un seul modèle sur des vidéos propres, parfois avec du *data leakage* involontaire (le même acteur présent dans `train` et `test`). J'ai voulu aborder le problème comme un vrai benchmark d'ingénierie ML en production :
 >
 > 1. **Protocole strict anti-Data Leakage** : découpage **Speaker-Disjoint** (`GroupShuffleSplit`) vérifié automatiquement par `pytest`, et fenêtrage synchronisé exact de 2 s (50 frames @ 25 FPS + 32 000 samples @ 16 kHz, overlap 50 %) avec **MediaPipe FaceLandmarker** (ROI visage `224×224` + bouche `96×96`).
-> 2. **Étude d'ablation empirique (MLflow)** :
->    - **Baseline A (Audio seul — WavLM-base+ figé + MLP)** : repère les artefacts de vocodeurs, mais reste aveugle aux deepfakes purement visuels (`FakeVideo-RealAudio`).
->    - **Baseline B (Vidéo seule — ResNet-18 figé + BiGRU labial)** : repère les anomalies labiales/faciales, mais reste sourde au voice cloning (`RealVideo-FakeAudio`).
->    - **Modèle C (Fusion Cross-Modale — Cross-Attention bidirectionnelle + alignement cosinus)** : élimine les deux angles morts simultanément (`EER 16.67% → 0.00%`, `AUC 0.8333 → 1.0000` sur locuteurs jamais vus).
-> 3. **Stress-Tests production** : évaluation automatisée sous compression réseaux sociaux (`H.264 CRF 32 + AAC 64 kbps`), bruit ambiant (`SNR 10 dB`) et basse résolution (`144p`).
-> 4. **Explicabilité (XAI) & Industrialisation** :
+> 2. **Étude d'ablation empirique sur 400 vraies vidéos humaines (LAV-DF, 57 locuteurs de test jamais vus)** :
+>    - **Baseline A (Audio seul — WavLM-base+ figé + MLP)** : `EER 9.88% / AUC 0.9598` en Clean, mais s'effondre à `EER 41.74%` sous bruit ambiant (`SNR 10 dB`).
+>    - **Baseline B (Vidéo seule — ResNet-18 figé + BiGRU labial)** : `EER 31.86% / AUC 0.7212` en Clean, chute à `EER 41.74%` sous compression `H.264 CRF 32`.
+>    - **Modèle C (Fusion Cross-Modale — Cross-Attention bidirectionnelle + alignement cosinus)** : **`EER 6.37% / AUC 0.9842`** en Clean, tient **`6.37%`** sous `H.264 CRF 32` et `144p`, et limite la casse à **`23.92%`** sous bruit `SNR 10 dB` (battant à la fois Audio seul et Vidéo seule).
+> 3. **Explicabilité (XAI) & Industrialisation** :
 >    - **Grad-CAM** sur le visage (`ResNet-18 layer4`) + **Saliency sur Spectrogramme Mel**.
->    - Export **ONNX Runtime** + quantification dynamique **INT8**.
->    - **API FastAPI** (REST `/analyze` + WebSocket `/ws/analyze`), conteneurisation **Docker Compose**, suite de tests **pytest** et **Dashboard React/Vite** synchronisé.
+>    - Export **ONNX Runtime** + quantification dynamique **INT8** (`-60 %` de taille : `412 Mo → 163 Mo`, `-75 %` de latence P95 CPU, **`88.7 ms` P95** sur GTX 1660 Ti).
+>    - **API FastAPI** (REST `/analyze` + WebSocket `/ws/analyze`), conteneurisation **Docker Compose**, suite de **31 tests `pytest`** et **Dashboard React/Vite** synchronisé.
 >
 > Code source, rapport d'analyse et guide Docker disponibles sur GitHub : `<LIEN_GITHUB>`
 >

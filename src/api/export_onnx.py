@@ -19,8 +19,8 @@ import mlflow
 import numpy as np
 import onnxruntime as ort
 import torch
-import torch.nn as nn
 from onnxruntime.quantization import QuantType, quantize_dynamic
+from torch import nn
 
 from src.config import load_config
 from src.models.fusion_model import MultimodalFusionModel

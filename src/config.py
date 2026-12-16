@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -12,7 +13,6 @@ DEFAULT_CONFIG_PATH = PROJECT_ROOT / "configs" / "default.yaml"
 
 
 def load_config(config_path: str | Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
-    """Charge un fichier YAML de configuration et retourne un dictionnaire Python."""
     path = Path(config_path)
     if not path.exists():
         raise FileNotFoundError(f"Fichier de configuration introuvable : {path}")
@@ -21,6 +21,10 @@ def load_config(config_path: str | Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]
         config = yaml.safe_load(f)
 
     if not isinstance(config, dict):
-        raise ValueError(f"Configuration YAML invalide dans {path}")
+        raise TypeError(f"Configuration YAML invalide dans {path}")
+
+    env_processed = os.getenv("VOXSYNC_PROCESSED_DIR")
+    if env_processed and "paths" in config:
+        config["paths"]["processed_data_dir"] = env_processed
 
     return config

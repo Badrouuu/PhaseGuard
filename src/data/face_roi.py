@@ -17,6 +17,7 @@ from __future__ import annotations
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Self
 
 import cv2
 import mediapipe as mp
@@ -148,7 +149,7 @@ class FaceROIExtractor:
             self._landmarker.close()
             self._landmarker = None
 
-    def __enter__(self) -> FaceROIExtractor:
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *_: object) -> None:

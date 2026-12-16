@@ -16,8 +16,8 @@ Flux des tenseurs pour une fenêtre de 2 secondes (batch_size = B) :
 from __future__ import annotations
 
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from torch import nn
 
 from src.models.audio_baseline import AudioBaselineModel
 from src.models.video_baseline import VideoBaselineModel
@@ -93,11 +93,6 @@ class MultimodalFusionModel(nn.Module):
             nn.Dropout(dropout),
             nn.Linear(fusion_dim, 1),
         )
-
-    def freeze_backbones(self) -> None:
-        """Gèle complètement WavLM et ResNet-18 (Phase 1 d'entraînement rapide)."""
-        self.audio_encoder.set_backbone_trainable(False)
-        self.video_encoder.set_backbone_trainable(False)
 
     def unfreeze_top_layers(self) -> None:
         """Dégèle uniquement les couches hautes (2 derniers blocs WavLM + layer4 ResNet-18).

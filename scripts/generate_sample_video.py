@@ -32,8 +32,8 @@ def generate_synthetic_mp4(
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    num_frames = int(round(duration_sec * fps))
-    num_samples = int(round(duration_sec * sample_rate))
+    num_frames = round(duration_sec * fps)
+    num_samples = round(duration_sec * sample_rate)
 
     # --- 1. Synthèse de la piste audio (mono, 16 kHz) ---
     # Onde sinusoïdale 440 Hz modulée en amplitude à 2 Hz (simule des syllabes)
