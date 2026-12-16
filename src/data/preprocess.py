@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 from typing import Any
 
@@ -32,11 +33,23 @@ from src.data.video_io import load_mp4_audio_video
 from src.data.windowing import slice_synchronized_windows
 
 
+def _window_overlap_with_periods(
+    start_sec: float, end_sec: float, periods: list[list[float]]
+) -> float:
+    """Calcule la durée totale (en s) de chevauchement entre [start_sec, end_sec] et `fake_periods`."""
+    total = 0.0
+    for p_start, p_end in periods:
+        ov = max(0.0, min(end_sec, float(p_end)) - max(start_sec, float(p_start)))
+        total += ov
+    return total
+
+
 def preprocess_dataset(
     raw_manifest_path: str | Path,
     output_dir: str | Path,
     cfg: dict[str, Any],
     use_mediapipe: bool = True,
+    max_windows_per_video: int | None = None,
 ) -> dict[str, Path]:
     """Exécute le pipeline complet et sauvegarde les tenseurs `.pt` + CSV finaux."""
     raw_df = pd.read_csv(raw_manifest_path)
@@ -104,7 +117,37 @@ def preprocess_dataset(
                     overlap_ratio=overlap,
                 )
 
-                for fw, mw in zip(face_windows, mouth_windows, strict=True):
+                raw_fp = getattr(row, "fake_periods", None)
+                fake_periods: list[list[float]] | None = None
+                if isinstance(raw_fp, str) and raw_fp.strip():
+                    fake_periods = json.loads(raw_fp)
+
+                paired = list(zip(face_windows, mouth_windows, strict=True))
+                # Si le dataset fournit `fake_periods` (LAV-DF), on sélectionne en priorité
+                # les fenêtres contenant réellement le passage truqué (évite le bruit d'étiquetage !)
+                if max_windows_per_video is not None and len(paired) > max_windows_per_video:
+                    if fake_periods:
+                        paired.sort(
+                            key=lambda pair: _window_overlap_with_periods(
+                                pair[0].start_sec, pair[0].end_sec, fake_periods
+                            ),
+                            reverse=True,
+                        )
+                        paired = paired[:max_windows_per_video]
+                    else:
+                        step = max(1, len(paired) // max_windows_per_video)
+                        paired = paired[::step][:max_windows_per_video]
+
+                for fw, mw in paired:
+                    if fake_periods is not None and int(row.label) == 1:
+                        ov = _window_overlap_with_periods(fw.start_sec, fw.end_sec, fake_periods)
+                        # On ignore les fenêtres d'une vidéo fake qui ne touchent pas le segment falsifié
+                        if ov < 0.20:
+                            continue
+                        win_label = 1
+                    else:
+                        win_label = int(row.label)
+
                     tensor_file = split_tensor_dir / f"{video_path.stem}_win{fw.window_idx:03d}.pt"
 
                     # Stockage en uint8 (0..255) -> 4x moins d'espace disque & lecture SSD plus rapide
@@ -112,7 +155,7 @@ def preprocess_dataset(
                         "face": (fw.video * 255.0).round().byte(),      # (50, 3, 224, 224) uint8
                         "mouth": (mw.video * 255.0).round().byte(),     # (50, 3, 96, 96)   uint8
                         "audio": fw.audio.float(),                      # (32000,)          float32
-                        "label": int(row.label),
+                        "label": win_label,
                         "speaker_id": str(row.speaker_id),
                         "category": str(row.category),
                         "fps": fps,
@@ -127,7 +170,7 @@ def preprocess_dataset(
                             "tensor_path": tensor_file.as_posix(),
                             "video_path": video_path.as_posix(),
                             "speaker_id": str(row.speaker_id),
-                            "label": int(row.label),
+                            "label": win_label,
                             "category": str(row.category),
                             "window_idx": fw.window_idx,
                             "start_sec": fw.start_sec,
@@ -165,6 +208,12 @@ def main() -> None:
         action="store_true",
         help="Désactive MediaPipe (fallback rapide centré, utile sur vidéos synthétiques).",
     )
+    parser.add_argument(
+        "--max-windows-per-video",
+        type=int,
+        default=None,
+        help="Limite le nombre de fenêtres extraites par vidéo (priorise `fake_periods` si présent).",
+    )
     args = parser.parse_args()
 
     paths = preprocess_dataset(
@@ -172,6 +221,7 @@ def main() -> None:
         output_dir=args.output_dir,
         cfg=cfg,
         use_mediapipe=not args.no_mediapipe,
+        max_windows_per_video=args.max_windows_per_video,
     )
     print("\n=== Prétraitement Jour 2 terminé ===")
     for name, p in paths.items():

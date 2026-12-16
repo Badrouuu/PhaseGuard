@@ -48,6 +48,9 @@ def build_degraded_test_manifests(
     """Génère les 3 jeux de test dégradés (uniquement sur les vidéos du split TEST)."""
     clean_df = pd.read_csv(clean_test_csv)
     unique_videos = clean_df[["video_path", "speaker_id", "label", "category"]].drop_duplicates()
+    allowed_windows_by_video = (
+        clean_df.groupby("video_path")["window_idx"].apply(set).to_dict()
+    )
 
     fps = int(cfg["data"]["video_fps"])
     sample_rate = int(cfg["data"]["audio_sample_rate"])
@@ -106,7 +109,10 @@ def build_degraded_test_manifests(
                     roi.mouth_crops, loaded["audio_tensor"], fps, sample_rate, win_dur, overlap
                 )
 
+                allowed_indices = allowed_windows_by_video.get(str(row.video_path))
                 for fw, mw in zip(f_wins, m_wins, strict=True):
+                    if allowed_indices is not None and fw.window_idx not in allowed_indices:
+                        continue
                     t_path = tensors_dir / f"{src_mp4.stem}_win{fw.window_idx:03d}.pt"
                     torch.save(
                         {

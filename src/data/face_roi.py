@@ -124,10 +124,12 @@ class FaceROIExtractor:
         mouth_size: int = 96,
         model_path: str | Path = DEFAULT_MODEL_PATH,
         use_mediapipe: bool = True,
+        detect_every_n: int = 5,
     ) -> None:
         self.face_size = face_size
         self.mouth_size = mouth_size
         self.use_mediapipe = use_mediapipe
+        self.detect_every_n = max(1, detect_every_n)
         self._landmarker: vision.FaceLandmarker | None = None
 
         if self.use_mediapipe:
@@ -200,17 +202,22 @@ class FaceROIExtractor:
         face_list: list[np.ndarray] = []
         mouth_list: list[np.ndarray] = []
         detected_count = 0
+        sampled_count = 0
 
         for t in range(num_frames):
             frame = frames_uint8[t]
-            boxes = self._detect_boxes(frame)
-            if boxes is not None:
-                detected_count += 1
-                last_boxes = boxes
-            elif last_boxes is not None:
-                boxes = last_boxes
+            if t % self.detect_every_n == 0 or last_boxes is None:
+                sampled_count += 1
+                boxes = self._detect_boxes(frame)
+                if boxes is not None:
+                    detected_count += 1
+                    last_boxes = boxes
+                elif last_boxes is not None:
+                    boxes = last_boxes
+                else:
+                    boxes = (default_face_box, default_mouth_box)
             else:
-                boxes = (default_face_box, default_mouth_box)
+                boxes = last_boxes
 
             face_box, mouth_box = boxes
             face_list.append(_crop_and_resize(frame, face_box, self.face_size))
@@ -222,7 +229,7 @@ class FaceROIExtractor:
         mouth_tensor = (
             torch.from_numpy(np.stack(mouth_list, axis=0)).permute(0, 3, 1, 2).float() / 255.0
         )
-        detection_rate = detected_count / max(1, num_frames)
+        detection_rate = detected_count / max(1, sampled_count)
 
         return FaceROIResult(
             face_crops=face_tensor,

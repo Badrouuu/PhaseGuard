@@ -144,6 +144,7 @@ def stream_extract_lavdf(
                     "category": category,
                     "lavdf_split": str(entry.get("split", "unknown")),
                     "duration": float(entry.get("duration", 0.0)),
+                    "fake_periods": json.dumps(entry.get("fake_periods", [])),
                 }
             )
 

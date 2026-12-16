@@ -9,7 +9,7 @@ project:
 
 paths:
   raw_data_dir: "data/raw"
-  processed_data_dir: "data/processed"
+  processed_data_dir: "F:/datasets/lavdf_processed"
   synthetic_data_dir: "data/synthetic"
   mlflow_tracking_uri: "sqlite:///mlflow.db"
   mlflow_experiment_name: "voxsync-benchmark"

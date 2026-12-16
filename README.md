@@ -54,22 +54,22 @@ L'ambition de **VoxSync-Forensics** est de mener une étude empirique rigoureuse
 
 Rapport complet d'analyse d'erreurs et causes racines : **[BENCHMARK_REPORT.md](BENCHMARK_REPORT.md)**.
 
-### Matrice d'Ablation & Stress-Tests (Split Speaker-Disjoint)
+### Matrice d'Ablation & Stress-Tests (LAV-DF réel — 400 vidéos humaines, Split Speaker-Disjoint)
 
 | Modèle / Configuration | Clean (Brut) | Compression (`H.264 CRF 32 + AAC 64k`) | Bruit (`SNR 10 dB`) | Basse Rés. (`144p`) | Latence P95 (fenêtre 2s) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Baseline A : Audio seul** (`WavLM + MLP`) | `EER 16.67% / AUC 0.8333` | `EER 16.67% / AUC 0.8333` | `EER 16.67% / AUC 0.8333` | `EER 16.67% / AUC 0.8333` | — |
-| **Baseline B : Vidéo seule** (`ResNet18 + BiGRU`) | `EER 16.67% / AUC 0.8333` | `EER 16.67% / AUC 0.8333` | `EER 16.67% / AUC 0.8333` | `EER 16.67% / AUC 0.8333` | — |
-| **Modèle C : Fusion Bimodale** (`Cross-Attention`) | **`EER 0.00% / AUC 1.0000`** | **`EER 0.00% / AUC 1.0000`** | **`EER 0.00% / AUC 1.0000`** | **`EER 0.00% / AUC 1.0000`** | **`51.03 ms` GPU / `408.66 ms` ONNX CPU** |
+| **Baseline A : Audio seul** (`WavLM + MLP`) | `EER 9.88% / AUC 0.9598` | `EER 12.09% / AUC 0.9598` | `EER 41.74% / AUC 0.6749` | `EER 9.88% / AUC 0.9598` | — |
+| **Baseline B : Vidéo seule** (`ResNet18 + BiGRU`) | `EER 31.86% / AUC 0.7212` | `EER 41.74% / AUC 0.6189` | `EER 31.86% / AUC 0.7212` | `EER 34.07% / AUC 0.6822` | — |
+| **Modèle C : Fusion Bimodale** (`Cross-Attention`) | **`EER 6.37% / AUC 0.9842`** | **`EER 6.37% / AUC 0.9850`** | **`EER 23.92% / AUC 0.7727`** | **`EER 6.37% / AUC 0.9777`** | **`88.67 ms` GPU / `655.63 ms` ONNX INT8 CPU** |
 
 ### Benchmark d'Inférence & Quantification ONNX (100 inférences, fenêtre de 2 s)
 
 | Moteur d'inférence | Médiane (ms) | Latence P95 (ms) | Taille modèle | Écart max vs PyTorch |
 | :--- | :---: | :---: | :---: | :---: |
-| **PyTorch GPU** (`GTX 1660 Ti`) | `44.34 ms` | **`51.03 ms`** *(3× sous l'objectif 150 ms)* | `412.0 Mo` | Référence |
-| **PyTorch CPU** | `523.71 ms` | `564.74 ms` | `412.0 Mo` | `0.000000` |
-| **ONNX Runtime CPU (FP32)** | **`374.04 ms`** *(-29 %)* | **`408.66 ms`** | `409.9 Mo` | **`0.000000`** |
-| **ONNX Runtime CPU (INT8)** | `403.66 ms` | `612.94 ms` | **`163.1 Mo`** *(-60 %)* | `0.000407` |
+| **PyTorch GPU** (`GTX 1660 Ti`) | `76.45 ms` | **`88.67 ms`** *(sous l'objectif 150 ms)* | `412.0 Mo` | Référence |
+| **PyTorch CPU** | `976.34 ms` | `2647.50 ms` | `412.0 Mo` | `0.000000` |
+| **ONNX Runtime CPU (FP32)** | `792.69 ms` | `1004.21 ms` | `409.9 Mo` | **`0.000000`** |
+| **ONNX Runtime CPU (INT8)** | **`520.60 ms`** *(-47 %)* | **`655.63 ms`** *(-75 %)* | **`163.1 Mo`** *(-60 %)* | `0.006422` |
 
 ### Visualisations Comparatives
 

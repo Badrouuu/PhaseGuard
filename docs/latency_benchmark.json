@@ -4,13 +4,13 @@
   "onnx_fp32_size_mb": 409.9,
   "onnx_int8_size_mb": 163.1,
   "max_diff_fp32": 0.0,
-  "max_diff_int8": 0.000407,
-  "pytorch_cpu_median_ms": 523.71,
-  "pytorch_cpu_p95_ms": 564.74,
-  "pytorch_gpu_median_ms": 44.34,
-  "pytorch_gpu_p95_ms": 51.03,
-  "onnx_fp32_median_ms": 374.04,
-  "onnx_fp32_p95_ms": 408.66,
-  "onnx_int8_median_ms": 403.66,
-  "onnx_int8_p95_ms": 612.94
+  "max_diff_int8": 0.006422,
+  "pytorch_cpu_median_ms": 976.34,
+  "pytorch_cpu_p95_ms": 2647.5,
+  "pytorch_gpu_median_ms": 76.45,
+  "pytorch_gpu_p95_ms": 88.67,
+  "onnx_fp32_median_ms": 792.69,
+  "onnx_fp32_p95_ms": 1004.21,
+  "onnx_int8_median_ms": 520.6,
+  "onnx_int8_p95_ms": 655.63
 }
